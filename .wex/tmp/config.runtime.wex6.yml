@@ -1,0 +1,5 @@
+global:
+  description: Generic runner abstraction for executing commands in different environments
+    (local, Docker, SSH).
+  name: runner
+  version: 0.0.1

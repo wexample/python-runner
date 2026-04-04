@@ -1,0 +1,283 @@
+env: local
+resolvers:
+  addon:
+    app:
+      app/started:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::app/started
+        description: Return true if app is started
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/app/started.py
+        sudo: false
+        test: null
+      cache/clear:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::cache/clear
+        description: null
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/cache/clear.py
+        sudo: false
+        test: null
+      dependencies/check:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::dependencies/check
+        description: Validate internal dependencies and propagate versions across
+          all packages in the suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/dependencies/check.py
+        sudo: false
+        test: null
+      dependencies/publish:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::dependencies/publish
+        description: null
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/dependencies/publish.py
+        sudo: false
+        test: null
+      file_state/rectify:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::file_state/rectify
+        description: null
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/file_state/rectify.py
+        sudo: false
+        test: null
+      info/show:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::info/show
+        description: null
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/info/show.py
+        sudo: false
+        test: null
+      libraries/sync:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::libraries/sync
+        description: null
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/libraries/sync.py
+        sudo: false
+        test: null
+      package/bump:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::package/bump
+        description: Bump version only if package has new content (HEAD not tagged).
+          Use --force to bump regardless of changes. Use --all-packages to bump all
+          packages, --packages-only to exclude suite, --suite-only to exclude packages.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/package/bump.py
+        sudo: false
+        test: null
+      package/commit_and_push:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::package/commit_and_push
+        description: Commit and push changes for a package. Use --all-packages to
+          apply to all packages in suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/package/commit_and_push.py
+        sudo: false
+        test: null
+      package/publish:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::package/publish
+        description: Publish package to PyPI. Use --all-packages to publish all packages
+          in suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/package/publish.py
+        sudo: false
+        test: null
+      package/publish_bumped:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::package/publish_bumped
+        description: Publish package to package manager (npm, PyPI, packagist, etc.).
+          Use --all-packages to publish all packages in suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/package/publish_bumped.py
+        sudo: false
+        test: null
+      registry/write:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::registry/write
+        description: null
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/registry/write.py
+        sudo: false
+        test: null
+      setup/install:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::setup/install
+        description: Install package manager into suite or packages
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/setup/install.py
+        sudo: false
+        test: null
+      suite/exec_command:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::suite/exec_command
+        description: Bump version for one or all package of the suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/suite/exec_command.py
+        sudo: false
+        test: null
+      suite/exec_shell:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::suite/exec_shell
+        description: Bump version for one or all package of the suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/suite/exec_shell.py
+        sudo: false
+        test: null
+      suite/packages:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::suite/packages
+        description: Validate internal dependencies and propagate versions across
+          all packages in the suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/suite/packages.py
+        sudo: false
+        test: null
+      suite/publish:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::suite/publish
+        description: Publish package to package manager (npm, PyPI, packagist, etc.).
+          Use --all-packages to publish all packages in suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/suite/publish.py
+        sudo: false
+        test: null
+      suite/status:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::suite/status
+        description: 'Show the publication status of each package in the suite: whether
+          it needs a bump and what version type.'
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/suite/status.py
+        sudo: false
+        test: null
+      test/run:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::test/run
+        description: Bump version for one or all package of the suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/test/run.py
+        sudo: false
+        test: null
+      version/propagate:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: app::version/propagate
+        description: Validate internal dependencies and propagate versions across
+          all packages in the suite.
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-addon-app/src/wexample_wex_addon_app/commands/version/propagate.py
+        sudo: false
+        test: null
+    default:
+      check/hi:
+        alias:
+        - hi
+        attachments:
+          after: []
+          before: []
+        command: default::check/hi
+        description: Return hi! Used to check if core vitals are working
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-core/src/wexample_wex_core/addons/default/commands/check/hi.py
+        sudo: false
+        test: null
+      command/create:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: default::command/create
+        description: Create a new command file
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-core/src/wexample_wex_core/addons/default/commands/command/create.py
+        sudo: false
+        test: null
+      info/show:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: default::info/show
+        description: null
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-core/src/wexample_wex_core/addons/default/commands/info/show.py
+        sudo: false
+        test: null
+      logo/show:
+        alias:
+        - logo
+        attachments:
+          after: []
+          before: []
+        command: default::logo/show
+        description: Show the application logo
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-core/src/wexample_wex_core/addons/default/commands/logo/show.py
+        sudo: false
+        test: null
+      registry/build:
+        alias:
+        - rebuild
+        attachments:
+          after: []
+          before: []
+        command: default::registry/build
+        description: null
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-core/src/wexample_wex_core/addons/default/commands/registry/build.py
+        sudo: false
+        test: null
+      version/increment:
+        alias: []
+        attachments:
+          after: []
+          before: []
+        command: default::version/increment
+        description: null
+        path: /home/weeger/Desktop/WIP/WEB/WEXAMPLE/PACKAGES/PYTHON/wex/wex-core/src/wexample_wex_core/addons/default/commands/version/increment.py
+        sudo: false
+        test: null
+  app:
+    app: {}
+  service: {}
+  user:
+    user: {}
