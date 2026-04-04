@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from wexample_runner.abstract_runner import AbstractRunner
+from wexample_runner.runner.abstract_runner import AbstractRunner
 from wexample_runner.runner_result import RunnerResult
 
 
