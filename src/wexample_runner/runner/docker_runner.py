@@ -21,6 +21,7 @@ class DockerRunner(AbstractRunner):
         container_name: str | None = None,
         workdir: str = "/var/www/html",
         ephemeral: bool = False,
+        user: str | None = None,
     ) -> None:
         super().__init__(ephemeral=ephemeral)
         self.image_name = image_name
@@ -28,6 +29,7 @@ class DockerRunner(AbstractRunner):
         self.volumes = volumes or {}
         self.env = env or {}
         self.workdir = workdir
+        self.user = user
         self._container_name = container_name or self._build_container_name()
 
     def _build_container_name(self) -> str:
@@ -111,6 +113,9 @@ class DockerRunner(AbstractRunner):
 
         docker_cmd = ["docker", "exec"]
 
+        if self.user:
+            docker_cmd += ["--user", self.user]
+
         effective_workdir = workdir or self.workdir
         if effective_workdir:
             docker_cmd += ["-w", effective_workdir]
@@ -134,6 +139,22 @@ class DockerRunner(AbstractRunner):
                 stderr=e.stderr or "",
                 exit_code=e.returncode,
             )
+
+    # --- Utilities ---
+
+    def rebase_path(self, host_path: str | Path) -> str:
+        """Rebase a host path to its equivalent inside the container.
+
+        Example:
+            host:      /home/user/project/src/MyFile.php
+            mount:     /home/user/project → /var/www/html
+            result:    /var/www/html/src/MyFile.php
+        """
+        host_path = Path(host_path).resolve()
+        mount_host = Path(list(self.volumes.keys())[0]).resolve()
+        container_root = list(self.volumes.values())[0]
+        relative = host_path.relative_to(mount_host)
+        return f"{container_root.rstrip('/')}/{relative}"
 
     # --- Properties ---
 
