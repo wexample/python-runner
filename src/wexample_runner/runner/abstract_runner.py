@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Sequence
 
 
 class AbstractRunner(ABC):
@@ -14,16 +13,28 @@ class AbstractRunner(ABC):
     def __init__(self, ephemeral: bool = False) -> None:
         self.ephemeral = ephemeral
 
-    # --- Lifecycle ---
+    # --- Context manager (ephemeral support) ---
+    def __enter__(self) -> AbstractRunner:
+        self.ensure_running()
+        return self
 
+    def __exit__(self, *args) -> None:
+        self.stop()
+        if self.ephemeral:
+            self.destroy()
+
+    @property
+    def is_built(self) -> bool:
+        return False
+
+    # --- Properties ---
+    @property
+    def is_running(self) -> bool:
+        return False
+
+    # --- Lifecycle ---
     def build(self) -> None:
         """Prepare the environment (build image, check connectivity, etc.). No-op if already built."""
-
-    def start(self) -> None:
-        """Start the environment. No-op if already running."""
-
-    def stop(self) -> None:
-        """Stop the environment without destroying it."""
 
     def destroy(self) -> None:
         """Completely remove the environment."""
@@ -34,34 +45,17 @@ class AbstractRunner(ABC):
         self.start()
 
     # --- Execution ---
-
     @abstractmethod
     def execute(
         self,
         cmd: list[str] | str,
         workdir: str | None = None,
         env: dict[str, str] | None = None,
-    ) -> "RunnerResult":
+    ) -> RunnerResult:
         """Execute a command in this environment and return the result."""
-        from wexample_runner.runner_result import RunnerResult
 
-    # --- Properties ---
+    def start(self) -> None:
+        """Start the environment. No-op if already running."""
 
-    @property
-    def is_running(self) -> bool:
-        return False
-
-    @property
-    def is_built(self) -> bool:
-        return False
-
-    # --- Context manager (ephemeral support) ---
-
-    def __enter__(self) -> AbstractRunner:
-        self.ensure_running()
-        return self
-
-    def __exit__(self, *args) -> None:
-        self.stop()
-        if self.ephemeral:
-            self.destroy()
+    def stop(self) -> None:
+        """Stop the environment without destroying it."""

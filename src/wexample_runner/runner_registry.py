@@ -16,8 +16,8 @@ class RunnerRegistry:
     _runners: dict[str, AbstractRunner] = {}
 
     @classmethod
-    def register(cls, name: str, runner: AbstractRunner) -> None:
-        cls._runners[name] = runner
+    def all(cls) -> dict[str, AbstractRunner]:
+        return dict(cls._runners)
 
     @classmethod
     def get(cls, name: str) -> AbstractRunner | None:
@@ -31,8 +31,8 @@ class RunnerRegistry:
         return runner
 
     @classmethod
-    def all(cls) -> dict[str, AbstractRunner]:
-        return dict(cls._runners)
+    def register(cls, name: str, runner: AbstractRunner) -> None:
+        cls._runners[name] = runner
 
     @classmethod
     def status(cls) -> list[dict]:
