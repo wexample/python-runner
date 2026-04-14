@@ -32,54 +32,32 @@ class DockerRunner(AbstractRunner):
         self.user = user
         self._container_name = container_name or self._build_container_name()
 
-    def _build_container_name(self) -> str:
-        from wexample_helpers.helpers.docker import docker_build_name_from_path
-
-        anchor = list(self.volumes.keys())[0] if self.volumes else self.image_name
-        return docker_build_name_from_path(root_path=anchor, image_name=self.image_name)
-
     @property
     def container_name(self) -> str:
         return self._container_name
 
-    # --- Lifecycle ---
+    @property
+    def is_built(self) -> bool:
+        from wexample_helpers.helpers.docker import docker_image_exists
 
+        return docker_image_exists(self.image_name)
+
+    # --- Properties ---
+    @property
+    def is_running(self) -> bool:
+        from wexample_helpers.helpers.docker import docker_container_is_running
+
+        return docker_container_is_running(self.container_name)
+
+    # --- Lifecycle ---
     def build(self) -> None:
-        from wexample_helpers.helpers.docker import docker_build_image, docker_image_exists
+        from wexample_helpers.helpers.docker import (
+            docker_build_image,
+            docker_image_exists,
+        )
 
         if self.dockerfile_path and not docker_image_exists(self.image_name):
             docker_build_image(self.image_name, self.dockerfile_path)
-
-    def start(self) -> None:
-        import os
-
-        from wexample_helpers.helpers.docker import (
-            docker_container_exists,
-            docker_container_is_running,
-            docker_run_container,
-            docker_start_container,
-        )
-
-        if docker_container_exists(self.container_name):
-            if not docker_container_is_running(self.container_name):
-                docker_start_container(self.container_name)
-        else:
-            user = f"{os.getuid()}:{os.getgid()}"
-            docker_run_container(
-                self.container_name,
-                self.image_name,
-                volumes=self.volumes,
-                user=user,
-            )
-
-    def stop(self) -> None:
-        from wexample_helpers.helpers.docker import (
-            docker_container_is_running,
-            docker_stop_container,
-        )
-
-        if docker_container_is_running(self.container_name):
-            docker_stop_container(self.container_name)
 
     def destroy(self) -> None:
         from wexample_helpers.helpers.docker import (
@@ -97,7 +75,6 @@ class DockerRunner(AbstractRunner):
             docker_remove_image(self.image_name)
 
     # --- Execution ---
-
     def execute(
         self,
         cmd: list[str] | str,
@@ -141,7 +118,6 @@ class DockerRunner(AbstractRunner):
             )
 
     # --- Utilities ---
-
     def rebase_path(self, host_path: str | Path) -> str:
         """Rebase a host path to its equivalent inside the container.
 
@@ -156,16 +132,39 @@ class DockerRunner(AbstractRunner):
         relative = host_path.relative_to(mount_host)
         return f"{container_root.rstrip('/')}/{relative}"
 
-    # --- Properties ---
+    def start(self) -> None:
+        import os
 
-    @property
-    def is_running(self) -> bool:
-        from wexample_helpers.helpers.docker import docker_container_is_running
+        from wexample_helpers.helpers.docker import (
+            docker_container_exists,
+            docker_container_is_running,
+            docker_run_container,
+            docker_start_container,
+        )
 
-        return docker_container_is_running(self.container_name)
+        if docker_container_exists(self.container_name):
+            if not docker_container_is_running(self.container_name):
+                docker_start_container(self.container_name)
+        else:
+            user = f"{os.getuid()}:{os.getgid()}"
+            docker_run_container(
+                self.container_name,
+                self.image_name,
+                volumes=self.volumes,
+                user=user,
+            )
 
-    @property
-    def is_built(self) -> bool:
-        from wexample_helpers.helpers.docker import docker_image_exists
+    def stop(self) -> None:
+        from wexample_helpers.helpers.docker import (
+            docker_container_is_running,
+            docker_stop_container,
+        )
 
-        return docker_image_exists(self.image_name)
+        if docker_container_is_running(self.container_name):
+            docker_stop_container(self.container_name)
+
+    def _build_container_name(self) -> str:
+        from wexample_helpers.helpers.docker import docker_build_name_from_path
+
+        anchor = list(self.volumes.keys())[0] if self.volumes else self.image_name
+        return docker_build_name_from_path(root_path=anchor, image_name=self.image_name)

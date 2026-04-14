@@ -20,8 +20,9 @@ class RunnerConfig:
     """
 
     dockerfile: str | Path
+
+    container_workdir: str = "/var/www/html"
+    ephemeral: bool = False
     image_name: str = ""
     mount_path: str | Path | None = None
-    container_workdir: str = "/var/www/html"
     volumes: dict[str, str] = field(default_factory=dict)
-    ephemeral: bool = False

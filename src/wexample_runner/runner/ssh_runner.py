@@ -28,10 +28,59 @@ class SshRunner(AbstractRunner):
         self.password = password
         self._client = None
 
-    # --- Lifecycle ---
+    @property
+    def is_built(self) -> bool:
+        return True
 
+    # --- Properties ---
+    @property
+    def is_running(self) -> bool:
+        return (
+            self._client is not None
+            and self._client.get_transport() is not None
+            and self._client.get_transport().is_active()
+        )
+
+    # --- Lifecycle ---
     def build(self) -> None:
         """No build step needed for SSH — connectivity is checked on start()."""
+
+    def destroy(self) -> None:
+        """No remote resources to destroy — just close the connection."""
+        self.stop()
+
+    # --- Execution ---
+    def execute(
+        self,
+        cmd: list[str] | str,
+        workdir: str | None = None,
+        env: dict[str, str] | None = None,
+    ) -> RunnerResult:
+        if self._client is None:
+            raise RuntimeError(
+                "SshRunner is not started. Call start() or use as context manager."
+            )
+
+        if isinstance(cmd, list):
+            import shlex
+
+            cmd = shlex.join(cmd)
+
+        if workdir:
+            cmd = f"cd {shlex.quote(workdir)} && {cmd}"
+
+        if env:
+            env_prefix = " ".join(f"{k}={shlex.quote(v)}" for k, v in env.items())
+            cmd = f"{env_prefix} {cmd}"
+
+        _, stdout, stderr = self._client.exec_command(cmd)
+        exit_code = stdout.channel.recv_exit_status()
+
+        return RunnerResult(
+            stdout=stdout.read().decode("utf-8", errors="replace"),
+            stderr=stderr.read().decode("utf-8", errors="replace"),
+            exit_code=exit_code,
+        )
 
     def start(self) -> None:
         import paramiko
@@ -51,48 +100,3 @@ class SshRunner(AbstractRunner):
         if self._client is not None:
             self._client.close()
             self._client = None
-
-    def destroy(self) -> None:
-        """No remote resources to destroy — just close the connection."""
-        self.stop()
-
-    # --- Execution ---
-
-    def execute(
-        self,
-        cmd: list[str] | str,
-        workdir: str | None = None,
-        env: dict[str, str] | None = None,
-    ) -> RunnerResult:
-        if self._client is None:
-            raise RuntimeError("SshRunner is not started. Call start() or use as context manager.")
-
-        if isinstance(cmd, list):
-            import shlex
-            cmd = shlex.join(cmd)
-
-        if workdir:
-            cmd = f"cd {shlex.quote(workdir)} && {cmd}"
-
-        if env:
-            env_prefix = " ".join(f"{k}={shlex.quote(v)}" for k, v in env.items())
-            cmd = f"{env_prefix} {cmd}"
-
-        _, stdout, stderr = self._client.exec_command(cmd)
-        exit_code = stdout.channel.recv_exit_status()
-
-        return RunnerResult(
-            stdout=stdout.read().decode("utf-8", errors="replace"),
-            stderr=stderr.read().decode("utf-8", errors="replace"),
-            exit_code=exit_code,
-        )
-
-    # --- Properties ---
-
-    @property
-    def is_running(self) -> bool:
-        return self._client is not None and self._client.get_transport() is not None and self._client.get_transport().is_active()
-
-    @property
-    def is_built(self) -> bool:
-        return True

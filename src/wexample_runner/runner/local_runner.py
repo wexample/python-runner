@@ -7,6 +7,14 @@ from wexample_runner.runner_result import RunnerResult
 class LocalRunner(AbstractRunner):
     """Execute commands on the local machine via subprocess."""
 
+    @property
+    def is_built(self) -> bool:
+        return True
+
+    @property
+    def is_running(self) -> bool:
+        return True
+
     def execute(
         self,
         cmd: list[str] | str,
@@ -28,11 +36,3 @@ class LocalRunner(AbstractRunner):
             stderr=result.stderr or "",
             exit_code=result.returncode,
         )
-
-    @property
-    def is_running(self) -> bool:
-        return True
-
-    @property
-    def is_built(self) -> bool:
-        return True
