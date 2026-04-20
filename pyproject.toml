@@ -4,14 +4,14 @@ build-backend = "pdm.backend"
 
 [project]
 name = "wexample-runner"
-version = "0.0.12"
+version = "6.0.20"
 description = "Generic runner abstraction for executing commands in different environments (local, Docker, SSH)."
 authors = [{name = "weeger", email = "contact@wexample.com"}]
 requires-python = ">=3.10"
 classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent"]
 dependencies = [
     "paramiko>=3.0.0",
-    "wexample-helpers>=2.0.0",
+    "wexample-helpers>=6.7.0",
 ]
 
 [project.readme]
