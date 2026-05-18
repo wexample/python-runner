@@ -2,40 +2,28 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from wexample_helpers.decorator.base_class import base_class
+from wexample_helpers.service.registry import Registry
+
 if TYPE_CHECKING:
-    from wexample_runner.abstract_runner import AbstractRunner
+    from wexample_runner.runner.abstract_runner import AbstractRunner
 
 
-class RunnerRegistry:
-    """Global registry of named runners.
+@base_class
+class RunnerRegistry(Registry["AbstractRunner"]):
+    """Registry of named AbstractRunner instances.
 
-    Allows packages to register runners by name and retrieve them later,
-    providing a central place to inspect the state of all known environments.
+    Items are pre-configured AbstractRunner instances (e.g., DockerRunner(image='foo')).
+    The caller provides the key explicitly: registry.register(runner, key='my-runner').
     """
 
-    _runners: dict[str, AbstractRunner] = {}
-
-    @classmethod
-    def all(cls) -> dict[str, AbstractRunner]:
-        return dict(cls._runners)
-
-    @classmethod
-    def get(cls, name: str) -> AbstractRunner | None:
-        return cls._runners.get(name)
-
-    @classmethod
-    def get_or_raise(cls, name: str) -> AbstractRunner:
-        runner = cls.get(name)
+    def get_or_raise(self, name: str) -> AbstractRunner:
+        runner = self.get(name)
         if runner is None:
             raise KeyError(f"No runner registered under name '{name}'.")
         return runner
 
-    @classmethod
-    def register(cls, name: str, runner: AbstractRunner) -> None:
-        cls._runners[name] = runner
-
-    @classmethod
-    def status(cls) -> list[dict]:
+    def status(self) -> list[dict]:
         """Return a list of dicts describing the state of each registered runner."""
         return [
             {
@@ -45,5 +33,5 @@ class RunnerRegistry:
                 "is_running": runner.is_running,
                 "ephemeral": runner.ephemeral,
             }
-            for name, runner in cls._runners.items()
+            for name, runner in self._items.items()
         ]
