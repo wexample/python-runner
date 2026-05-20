@@ -1,6 +1,6 @@
 # runner
 
-Version: 9.0.0
+Version: 9.0.1
 
 Generic runner abstraction for executing commands in different environments (local, Docker, SSH).
 
@@ -81,7 +81,7 @@ Visit the [Wexample Suite documentation](https://docs.wexample.com) for the comp
 ## Dependencies
 
 - paramiko: >=3.0.0
-- wexample-helpers: >=12.0.0
+- wexample-helpers: >=13.0.0
 
 ## Versioning & Compatibility Policy
 
