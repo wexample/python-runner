@@ -1,6 +1,6 @@
 # runner
 
-Version: 8.0.0
+Version: 9.0.0
 
 Generic runner abstraction for executing commands in different environments (local, Docker, SSH).
 
