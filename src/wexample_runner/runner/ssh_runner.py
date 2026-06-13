@@ -35,11 +35,10 @@ class SshRunner(AbstractRunner):
     # --- Properties ---
     @property
     def is_running(self) -> bool:
-        return (
-            self._client is not None
-            and self._client.get_transport() is not None
-            and self._client.get_transport().is_active()
-        )
+        if self._client is None:
+            return False
+        transport = self._client.get_transport()
+        return transport is not None and transport.is_active()
 
     # --- Lifecycle ---
     def build(self) -> None:

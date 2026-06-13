@@ -127,8 +127,8 @@ class DockerRunner(AbstractRunner):
             result:    /var/www/html/src/MyFile.php
         """
         host_path = Path(host_path).resolve()
-        mount_host = Path(list(self.volumes.keys())[0]).resolve()
-        container_root = list(self.volumes.values())[0]
+        mount_host = Path(next(iter(self.volumes))).resolve()
+        container_root = next(iter(self.volumes.values()))
         relative = host_path.relative_to(mount_host)
         return f"{container_root.rstrip('/')}/{relative}"
 
@@ -166,5 +166,5 @@ class DockerRunner(AbstractRunner):
     def _build_container_name(self) -> str:
         from wexample_helpers.helpers.docker import docker_build_name_from_path
 
-        anchor = list(self.volumes.keys())[0] if self.volumes else self.image_name
+        anchor = next(iter(self.volumes)) if self.volumes else self.image_name
         return docker_build_name_from_path(root_path=anchor, image_name=self.image_name)
