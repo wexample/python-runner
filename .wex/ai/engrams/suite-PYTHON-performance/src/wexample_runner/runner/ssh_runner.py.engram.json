@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_runner/runner/ssh_runner.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-14T10:24:16+00:00",
+  "last_rev": "f1c0460edef2abb8d9b7fa98631cbb8f32c742f2",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "execute dominated by SSH network I/O, no CPU hot path; known shlex bug already roadmapped",
+  "in_progress": null
+}

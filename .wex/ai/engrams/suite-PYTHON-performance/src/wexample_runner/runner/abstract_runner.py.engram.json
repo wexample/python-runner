@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_runner/runner/abstract_runner.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-14T10:23:22+00:00",
+  "last_rev": "30a91076de58135ad6576bd9b0aaa961409bbb07",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "abstract base class, only interface decls and no-op stubs, no hot path",
+  "in_progress": null
+}

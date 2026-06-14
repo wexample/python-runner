@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_runner/runner_result.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-14T10:24:36+00:00",
+  "last_rev": "1a6bd8c478342a56fbc7d37b3cd841e80caa674d",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "plain dataclass with trivial methods, no hot path",
+  "in_progress": null
+}
