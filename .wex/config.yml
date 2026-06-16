@@ -7,7 +7,7 @@ global:
   description: Generic runner abstraction for executing commands in different environments (local, Docker, SSH).
   name: runner
   type: app
-  version: 9.1.1
+  version: 9.1.2
 wex:
   migration: 1
   version: 6.0.112
