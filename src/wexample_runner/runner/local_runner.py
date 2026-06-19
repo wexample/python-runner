@@ -21,7 +21,7 @@ class LocalRunner(AbstractRunner):
         workdir: str | None = None,
         env: dict[str, str] | None = None,
     ) -> RunnerResult:
-        from wexample_helpers.helpers.shell import shell_run
+        from wexample_helpers.helper.shell import shell_run
 
         result = shell_run(
             cmd=cmd,

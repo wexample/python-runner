@@ -38,20 +38,20 @@ class DockerRunner(AbstractRunner):
 
     @property
     def is_built(self) -> bool:
-        from wexample_helpers.helpers.docker import docker_image_exists
+        from wexample_helpers.helper.docker import docker_image_exists
 
         return docker_image_exists(self.image_name)
 
     # --- Properties ---
     @property
     def is_running(self) -> bool:
-        from wexample_helpers.helpers.docker import docker_container_is_running
+        from wexample_helpers.helper.docker import docker_container_is_running
 
         return docker_container_is_running(self.container_name)
 
     # --- Lifecycle ---
     def build(self) -> None:
-        from wexample_helpers.helpers.docker import (
+        from wexample_helpers.helper.docker import (
             docker_build_image,
             docker_image_exists,
         )
@@ -60,7 +60,7 @@ class DockerRunner(AbstractRunner):
             docker_build_image(self.image_name, self.dockerfile_path)
 
     def destroy(self) -> None:
-        from wexample_helpers.helpers.docker import (
+        from wexample_helpers.helper.docker import (
             docker_container_exists,
             docker_image_exists,
             docker_remove_container,
@@ -83,7 +83,7 @@ class DockerRunner(AbstractRunner):
     ) -> RunnerResult:
         import subprocess
 
-        from wexample_helpers.helpers.shell import shell_run
+        from wexample_helpers.helper.shell import shell_run
 
         if isinstance(cmd, str):
             cmd = ["sh", "-c", cmd]
@@ -135,7 +135,7 @@ class DockerRunner(AbstractRunner):
     def start(self) -> None:
         import os
 
-        from wexample_helpers.helpers.docker import (
+        from wexample_helpers.helper.docker import (
             docker_container_exists,
             docker_container_is_running,
             docker_run_container,
@@ -155,7 +155,7 @@ class DockerRunner(AbstractRunner):
             )
 
     def stop(self) -> None:
-        from wexample_helpers.helpers.docker import (
+        from wexample_helpers.helper.docker import (
             docker_container_is_running,
             docker_stop_container,
         )
@@ -164,7 +164,7 @@ class DockerRunner(AbstractRunner):
             docker_stop_container(self.container_name)
 
     def _build_container_name(self) -> str:
-        from wexample_helpers.helpers.docker import docker_build_name_from_path
+        from wexample_helpers.helper.docker import docker_build_name_from_path
 
         anchor = next(iter(self.volumes)) if self.volumes else self.image_name
         return docker_build_name_from_path(root_path=anchor, image_name=self.image_name)
